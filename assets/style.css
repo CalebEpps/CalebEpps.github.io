@@ -1,0 +1,469 @@
+/* === Global reset & fonts === */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #0d0d12, #1a1a26);
+  color: #f0f0f0;
+  overflow-x: hidden;
+}
+
+/* === Navbar === */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(25, 20, 35, 0.9);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #352f44;
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar a {
+  margin: 0 1.5rem;
+  color: #f0f0f0;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #a38cc6; /* muted lavender accent */
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #c6b4e2;
+}
+.navbar a:hover::after {
+  width: 100%;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin: 0;
+  background: linear-gradient(90deg, #7a5c99, #a38cc6, #e0d7f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.4rem;
+  color: #aaa;
+  margin-top: 1.5rem;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+/* === Floating flair particles === */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(163, 140, 198, 0.6);
+  pointer-events: none;
+  animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+#ml-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -2; /* keep behind content */
+  display: block;
+  background: #0d1117;  /* fallback bg */
+
+}
+
+/* === Text gradient animation === */
+@keyframes hueShift {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(360deg); }
+}
+
+
+/* === Home page Grid Card Section === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  width: 90%;
+  max-width: 1000px;
+  margin: 4rem auto;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: rgba(30, 25, 40, 0.85);
+  border: 1px solid #3d344f;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  color: #f0f0f0;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.4);
+  border-color: #a38cc6;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  margin: 0.5rem 0 0;
+  font-size: 1.4rem;
+  color: #c6b4e2;
+}
+
+
+.section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #7a5c99, #a38cc6, #e0d7f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* === Employment History Section === */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.job-card {
+  background: rgba(30, 25, 40, 0.85);
+  border: 1px solid #3d344f;
+  border-left: 6px solid #a38cc6;
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+  border-left-color: #7a5c99;
+}
+
+.job-title {
+  font-size: 1.6rem;
+  margin: 0;
+  background: linear-gradient(90deg, #7a5c99, #a38cc6, #e0d7f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.job-subtitle {
+  font-size: 1.1rem;
+  color: #cfcfcf;
+  margin: 0.4rem 0;
+}
+
+.job-dates {
+  font-size: 0.95rem;
+  color: #999;
+  margin-bottom: 0.8rem;
+}
+
+.job-card ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.job-card li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+
+/* === Buttons === */
+button, .dash-spreadsheet-container input[type=button] {
+  background: linear-gradient(135deg, #7a5c99, #a38cc6);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #6b4d89, #9375b3);
+  transform: translateY(-2px);
+}
+
+/* === Dropdowns === */
+.Select-control, .Select-menu-outer, .Select-value-label {
+  background: rgba(30, 25, 40, 0.95) !important;
+  color: #ddd !important;
+  border: 1px solid #3d344f !important;
+  border-radius: 6px !important;
+}
+
+.Select-control:hover {
+  border-color: #a38cc6 !important;
+}
+
+/* === Sliders === */
+.rc-slider-track {
+  background-color: #a38cc6 !important;
+}
+.rc-slider-handle {
+  border: solid 2px #a38cc6 !important;
+  background-color: #2a2138 !important;
+}
+.rc-slider-handle:hover {
+  border-color: #e0d7f5 !important;
+}
+
+/* === Checklist === */
+input[type=checkbox] {
+  accent-color: #a38cc6;
+}
+
+.fullscreen-loading .dash-spinner {
+  background: rgba(20, 15, 30, 0.95); /* dark muted purple */
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.fullscreen-loading .dash-spinner > div {
+  border: 5px solid rgba(163, 140, 198, 0.3);
+  border-top: 5px solid #a38cc6;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spinPulse 1s linear infinite;
+}
+
+@keyframes spinPulse {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+
+/* === Loading Overlay === */
+.loading-overlay > div {
+  background-color: rgba(20, 15, 30, 0.9) !important;  /* dark purple background */
+  border-radius: 10px;
+  padding: 2rem;
+  color: #c6b4e2 !important; /* lavender accent */
+}
+
+/* Loading overlay background */
+._dash-loading, .dash-spinner {
+  background: rgba(20, 15, 30, 0.85) !important; /* dark muted purple overlay */
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Spinner animation */
+.dash-spinner > div {
+  border: 4px solid rgba(163, 140, 198, 0.3); /* muted lavender */
+  border-top: 4px solid #a38cc6; /* brighter purple highlight */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spinPulse 1s linear infinite;
+}
+
+/* Subtle pulsing effect */
+@keyframes spinPulse {
+  0% {
+    transform: rotate(0deg) scale(1);
+    box-shadow: 0 0 6px rgba(163, 140, 198, 0.5);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    box-shadow: 0 0 12px rgba(163, 140, 198, 0.9);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    box-shadow: 0 0 6px rgba(163, 140, 198, 0.5);
+  }
+}
+
+/* Intro text */
+.page-intro {
+  max-width: 800px;
+  margin: 1.5rem auto;
+  line-height: 1.6;
+  color: #ccc;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Controls */
+.control-label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  color: #c6b4e2;
+  font-weight: 600;
+}
+
+.dropdown-theme .Select-control {
+  background: rgba(30,25,40,0.95) !important;
+  color: #ddd !important;
+  border: 1px solid #3d344f !important;
+  border-radius: 6px !important;
+}
+
+/* Button */
+.themed-btn {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #7a5c99, #a38cc6);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.themed-btn:hover {
+  background: linear-gradient(135deg, #6b4d89, #9375b3);
+  transform: translateY(-2px);
+}
+
+/* Metric text */
+.metric-text {
+  text-align: center;
+  margin: 1rem 0;
+  color: #c6b4e2;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  color: #aaa;
+  margin-top: 1.5rem;
+}
+
+.hero-contact {
+  font-size: 1rem;
+  color: #bbb;
+  margin-top: 0.4rem;
+}
+
+.formula-text {
+  color: #ddd;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.formula-text .katex {
+  font-size: 1.2rem;
+  color: #c6b4e2;
+}
+
+.card {
+  margin-bottom: 1.5rem;
+}
+
+/* Make the main page background transparent so the canvas shows through */
+body, html {
+  background: linear-gradient(135deg, #0d0d12, #1a1a26) !important;}
+
+/* Dash container div */
+._dash-loading,
+.dash-spa-app, 
+.dash-spa-content, 
+.dash-all-content, 
+.app-container {
+  background: transparent !important;
+}
+
+
+#tree-cytoscape {
+  background: rgba(13, 13, 18, 0.9); /* semi-transparent dark */
+  border-radius: 10px;
+}
+
+#rule-chain {
+  background: rgba(30, 25, 40, 0.85) !important;
+  border: 1px solid #3d344f;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #eee !important;
+}
+
+.thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.thumb:hover {
+  border: 2px solid #7a5c99;
+}
+
+.thumb.selected {
+  border: 3px solid #a38cc6;  /* lavender highlight */
+  box-shadow: 0px 0px 10px rgba(163,140,198,0.7);
+}
+
